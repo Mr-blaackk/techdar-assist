@@ -737,18 +737,7 @@ Future<void> windowOnTop(int? id) async {
   }
   print("Bring window '$id' on top");
   if (id == null) {
-    // main window
-    if (stateGlobal.isMinimized) {
-      await windowManager.restore();
-    }
-    await windowManager.show();
-    await windowManager.focus();
-    await Techdar AssistWinManager.registerActiveWindow(kWindowMainId);
-  } else {
-    WindowController.fromWindowId(id)
-      ..focus()
-      ..show();
-    Techdar AssistWinManager.call(WindowType.Main, kWindowEventShow, {"id": id});
+        RustDeskWinManager.call(WindowType.Main, kWindowEventShow, {"id": id});
   }
 }
 
@@ -772,16 +761,6 @@ class Dialog<T> {
       entry?.remove();
     }
   }
-}
-
-class OverlayKeyState {
-  final _overlayKey = GlobalKey<OverlayState>();
-
-  /// use global overlay by default
-  OverlayState? get state =>
-      _overlayKey.currentState ?? globalKey.currentState?.overlay;
-
-  GlobalKey<OverlayState>? get key => _overlayKey;
 }
 
 class OverlayDialogManager {
