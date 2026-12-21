@@ -3390,8 +3390,8 @@ Future<List<Rect>> getScreenListWayland() async {
       final rect = Rect.fromLTRB(l / scale, t / scale, r / scale, b / scale);
       screenRectList.add(rect);
     }
-  } else {
-    final screenList = await RustDesk AssistWinManager.call(
+    } else {
+    final screenList = await RustDeskWinManager.call(
         WindowType.Main, kWindowGetScreenList, '');
     try {
       for (var screen in jsonDecode(screenList.result) as List<dynamic>) {
