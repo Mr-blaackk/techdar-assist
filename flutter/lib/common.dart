@@ -2344,11 +2344,11 @@ bool handleUriLink({List<String>? cmdArgs, Uri? uri, String? uriString}) {
   if (loginMethod == 'request-approval') {
     password = null;
   }
-  if (type != null && id != null) {
+    if (type != null && id != null) {
     switch (type) {
       case UriLinkType.remoteDesktop:
         Future.delayed(Duration.zero, () {
-          Techdar AssistWinManager.newRemoteDesktop(id!,
+          RustDeskWinManager.newRemoteDesktop(id!,
               loginMethod: loginMethod,
               password: password,
               switchUuid: switchUuid,
