@@ -2865,7 +2865,7 @@ bool isRunningInPortableMode() {
 /// Window status callback
 Future<void> onActiveWindowChanged() async {
   print(
-      "[MultiWindowHandler] active window changed: ${Techdar AssistWinManager.getActiveWindows()}");
+      "[MultiWindowHandler] active window changed: ${RustDeskWinManager.getActiveWindows()}");
   if (Techdar AssistWinManager.getActiveWindows().isEmpty) {
     // close all sub windows
     try {
