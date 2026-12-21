@@ -2866,16 +2866,16 @@ bool isRunningInPortableMode() {
 Future<void> onActiveWindowChanged() async {
   print(
       "[MultiWindowHandler] active window changed: ${RustDeskWinManager.getActiveWindows()}");
-  if (Techdar AssistWinManager.getActiveWindows().isEmpty) {
+  if (RustDeskWinManager.getActiveWindows().isEmpty) {
     // close all sub windows
     try {
       if (isLinux) {
         await Future.wait([
           saveWindowPosition(WindowType.Main),
-          Techdar AssistWinManager.closeAllSubWindows()
+          RustDeskWinManager.closeAllSubWindows()
         ]);
       } else {
-        await Techdar AssistWinManager.closeAllSubWindows();
+        await RustDeskWinManager.closeAllSubWindows();
       }
     } catch (err) {
       debugPrintStack(label: "$err");
