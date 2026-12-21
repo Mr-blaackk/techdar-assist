@@ -737,7 +737,7 @@ Future<void> windowOnTop(int? id) async {
   }
   print("Bring window '$id' on top");
   if (id == null) {
-        RustDeskWinManager.call(WindowType.Main, kWindowEventShow, {"id": id});
+        RustDeskMultiWindowManager.call(WindowType.Main, kWindowEventShow, {"id": id});
   }
 }
 
@@ -2348,7 +2348,7 @@ bool handleUriLink({List<String>? cmdArgs, Uri? uri, String? uriString}) {
     switch (type) {
       case UriLinkType.remoteDesktop:
         Future.delayed(Duration.zero, () {
-          RustDeskWinManager.newRemoteDesktop(id!,
+          RustDeskMultiWindowManager.newRemoteDesktop(id!,
               loginMethod: loginMethod,
               password: password,
               switchUuid: switchUuid,
@@ -2357,35 +2357,35 @@ bool handleUriLink({List<String>? cmdArgs, Uri? uri, String? uriString}) {
         break;
       case UriLinkType.fileTransfer:
         Future.delayed(Duration.zero, () {
-                   RustDeskWinManager.newFileTransfer(id!,
+                   RustDeskMultiWindowManager.newFileTransfer(id!,
               loginMethod: loginMethod,
               password: password, forceRelay: forceRelay);
         });
         break;
       case UriLinkType.viewCamera:
         Future.delayed(Duration.zero, () {
-          RustDeskWinManager.newViewCamera(id!,
+          RustDeskMultiWindowManager.newViewCamera(id!,
               loginMethod: loginMethod,
               password: password, forceRelay: forceRelay);
         });
         break;
       case UriLinkType.portForward:
         Future.delayed(Duration.zero, () {
-          RustDeskWinManager.newPortForward(id!, false,
+          RustDeskMultiWindowManager.newPortForward(id!, false,
               loginMethod: loginMethod,
               password: password, forceRelay: forceRelay);
         });
         break;
       case UriLinkType.rdp:
         Future.delayed(Duration.zero, () {
-          RustDeskWinManager.newPortForward(id!, true,
+          RustDeskMultiWindowManager.newPortForward(id!, true,
               loginMethod: loginMethod,
               password: password, forceRelay: forceRelay);
         });
         break;
       case UriLinkType.terminal:
         Future.delayed(Duration.zero, () {
-          RustDeskWinManager.newTerminal(id!,
+          RustDeskMultiWindowManager.newTerminal(id!,
               loginMethod: loginMethod,
               password: password, forceRelay: forceRelay);
         });
@@ -2555,35 +2555,35 @@ connectMainDesktop(String id,
         bool? isSharedPassword,
     String loginMethod = ''}) async {
   if (isFileTransfer) {
-    await RustDeskWinManager.newFileTransfer(id,
+    await RustDeskMultiWindowManager.newFileTransfer(id,
         loginMethod: loginMethod,
         password: password,
         isSharedPassword: isSharedPassword,
         connToken: connToken,
         forceRelay: forceRelay);
   } else if (isViewCamera) {
-    await RustDeskWinManager.newViewCamera(id,
+    await RustDeskMultiWindowManager.newViewCamera(id,
         loginMethod: loginMethod,
         password: password,
         isSharedPassword: isSharedPassword,
         connToken: connToken,
         forceRelay: forceRelay);
   } else if (isTcpTunneling || isRDP) {
-    await RustDeskWinManager.newPortForward(id, isRDP,
+    await RustDeskMultiWindowManager.newPortForward(id, isRDP,
         loginMethod: loginMethod,
         password: password,
         isSharedPassword: isSharedPassword,
         connToken: connToken,
         forceRelay: forceRelay);
   } else if (isTerminal) {
-    await RustDeskWinManager.newTerminal(id,
+    await RustDeskMultiWindowManager.newTerminal(id,
         loginMethod: loginMethod,
         password: password,
         isSharedPassword: isSharedPassword,
         connToken: connToken,
         forceRelay: forceRelay);
   } else {
-    await RustDeskWinManager.newRemoteDesktop(id,
+    await RustDeskMultiWindowManager.newRemoteDesktop(id,
         loginMethod: loginMethod,
         password: password,
         isSharedPassword: isSharedPassword,
@@ -2642,7 +2642,7 @@ connect(BuildContext context, String id,
         forceRelay: forceRelay,
       );
       } else {
-      await RustDeskWinManager.call(WindowType.Main, kWindowConnect, {
+      await RustDeskMultiWindowManager.call(WindowType.Main, kWindowConnect, {
         'id': id,
         'isFileTransfer': isFileTransfer,
         'isViewCamera': isViewCamera,
@@ -2865,17 +2865,17 @@ bool isRunningInPortableMode() {
 /// Window status callback
 Future<void> onActiveWindowChanged() async {
   print(
-      "[MultiWindowHandler] active window changed: ${RustDeskWinManager.getActiveWindows()}");
-  if (RustDeskWinManager.getActiveWindows().isEmpty) {
+      "[MultiWindowHandler] active window changed: ${RustDeskMultiWindowManager.getActiveWindows()}");
+  if (RustDeskMultiWindowManager.getActiveWindows().isEmpty) {
     // close all sub windows
     try {
       if (isLinux) {
         await Future.wait([
           saveWindowPosition(WindowType.Main),
-          RustDeskWinManager.closeAllSubWindows()
+          RustDeskMultiWindowManager.closeAllSubWindows()
         ]);
       } else {
-        await RustDeskWinManager.closeAllSubWindows();
+        await RustDeskMultiWindowManager.closeAllSubWindows();
       }
     } catch (err) {
       debugPrintStack(label: "$err");
@@ -3391,7 +3391,7 @@ Future<List<Rect>> getScreenListWayland() async {
       screenRectList.add(rect);
     }
     } else {
-    final screenList = await RustDeskWinManager.call(
+    final screenList = await RustDeskMultiWindowManager.call(
         WindowType.Main, kWindowGetScreenList, '');
     try {
       for (var screen in jsonDecode(screenList.result) as List<dynamic>) {
