@@ -614,6 +614,10 @@ class QualityMonitor extends StatelessWidget {
                 )
               : const SizedBox.shrink()));
 }
+class OverlayKeyState {
+  final key = GlobalKey<OverlayState>();
+  OverlayState? get state => key.currentState;
+}
 
 class BlockableOverlayState extends OverlayKeyState {
   final _middleBlocked = false.obs;
