@@ -87,7 +87,7 @@ class _FileManagerPageState extends State<FileManagerPage>
   final _mouseFocusScope = Rx<MouseFocusScope>(MouseFocusScope.none);
 
   final _dropMaskVisible = false.obs; // TODO impl drop mask
-  final _overlayKeyState = OverlayKeyState();
+  final _overlayState = BlockableOverlayState();
   final _uniqueKey = UniqueKey();
 
   late FFI _ffi;
