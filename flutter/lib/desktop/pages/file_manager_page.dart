@@ -117,7 +117,7 @@ class _FileManagerPageState extends State<FileManagerPage>
       _ffi.ffiModel.updateEventListener(_ffi.sessionId, widget.id);
     }
     debugPrint("File manager page init success with id ${widget.id}");
-    _ffi.dialogManager.setOverlayState(_overlayKeyState);
+    _ffi.dialogManager.setOverlayState(_overlayState);
     // Call onSelected in post frame callback, since we cannot guarantee that the callback will not call setState.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       widget.tabController?.onSelected?.call(widget.id);
@@ -165,7 +165,7 @@ class _FileManagerPageState extends State<FileManagerPage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return Overlay(key: _overlayKeyState.key, initialEntries: [
+    return Overlay(key: _overlayState.key, initialEntries: [
       OverlayEntry(builder: (_) {
         return willPopScope(Scaffold(
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
