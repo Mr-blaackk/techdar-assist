@@ -737,7 +737,7 @@ Future<void> windowOnTop(int? id) async {
   }
   print("Bring window '$id' on top");
   if (id == null) {
-        RustDeskMultiWindowManager.call(WindowType.Main, kWindowEventShow, {"id": id});
+        rustDeskWinManager.call(WindowType.Main, kWindowEventShow, {"id": id});
   }
 }
 
@@ -785,9 +785,9 @@ class OverlayDialogManager {
         bind.getLocalFlutterOption(k: kOptionShowMobileAction) != 'N';
   }
 
-  void setOverlayState(OverlayKeyState overlayKeyState) {
-    _overlayKeyState = overlayKeyState;
-  }
+void setOverlayState(BlockableOverlayState overlayKeyState) {
+  _overlayKeyState = overlayKeyState;
+}
 
   void dismissAll() {
     _dialogs.forEach((key, value) {
@@ -2348,7 +2348,7 @@ bool handleUriLink({List<String>? cmdArgs, Uri? uri, String? uriString}) {
     switch (type) {
       case UriLinkType.remoteDesktop:
         Future.delayed(Duration.zero, () {
-          RustDeskMultiWindowManager.newRemoteDesktop(id!,
+          rustDeskWinManager.newRemoteDesktop(id!,
               loginMethod: loginMethod,
               password: password,
               switchUuid: switchUuid,
@@ -2357,35 +2357,35 @@ bool handleUriLink({List<String>? cmdArgs, Uri? uri, String? uriString}) {
         break;
       case UriLinkType.fileTransfer:
         Future.delayed(Duration.zero, () {
-                   RustDeskMultiWindowManager.newFileTransfer(id!,
+                   rustDeskWinManager.newFileTransfer(id!,
               loginMethod: loginMethod,
               password: password, forceRelay: forceRelay);
         });
         break;
       case UriLinkType.viewCamera:
         Future.delayed(Duration.zero, () {
-          RustDeskMultiWindowManager.newViewCamera(id!,
+          rustDeskWinManager.newViewCamera(id!,
               loginMethod: loginMethod,
               password: password, forceRelay: forceRelay);
         });
         break;
       case UriLinkType.portForward:
         Future.delayed(Duration.zero, () {
-          RustDeskMultiWindowManager.newPortForward(id!, false,
+          rustDeskWinManager.newPortForward(id!, false,
               loginMethod: loginMethod,
               password: password, forceRelay: forceRelay);
         });
         break;
       case UriLinkType.rdp:
         Future.delayed(Duration.zero, () {
-          RustDeskMultiWindowManager.newPortForward(id!, true,
+          rustDeskWinManager.newPortForward(id!, true,
               loginMethod: loginMethod,
               password: password, forceRelay: forceRelay);
         });
         break;
       case UriLinkType.terminal:
         Future.delayed(Duration.zero, () {
-          RustDeskMultiWindowManager.newTerminal(id!,
+          rustDeskWinManager.newTerminal(id!,
               loginMethod: loginMethod,
               password: password, forceRelay: forceRelay);
         });
@@ -2555,35 +2555,35 @@ connectMainDesktop(String id,
         bool? isSharedPassword,
     String loginMethod = ''}) async {
   if (isFileTransfer) {
-    await RustDeskMultiWindowManager.newFileTransfer(id,
+    await rustDeskWinManager.newFileTransfer(id,
         loginMethod: loginMethod,
         password: password,
         isSharedPassword: isSharedPassword,
         connToken: connToken,
         forceRelay: forceRelay);
   } else if (isViewCamera) {
-    await RustDeskMultiWindowManager.newViewCamera(id,
+    await rustDeskWinManager.newViewCamera(id,
         loginMethod: loginMethod,
         password: password,
         isSharedPassword: isSharedPassword,
         connToken: connToken,
         forceRelay: forceRelay);
   } else if (isTcpTunneling || isRDP) {
-    await RustDeskMultiWindowManager.newPortForward(id, isRDP,
+    await rustDeskWinManager.newPortForward(id, isRDP,
         loginMethod: loginMethod,
         password: password,
         isSharedPassword: isSharedPassword,
         connToken: connToken,
         forceRelay: forceRelay);
   } else if (isTerminal) {
-    await RustDeskMultiWindowManager.newTerminal(id,
+    await rustDeskWinManager.newTerminal(id,
         loginMethod: loginMethod,
         password: password,
         isSharedPassword: isSharedPassword,
         connToken: connToken,
         forceRelay: forceRelay);
   } else {
-    await RustDeskMultiWindowManager.newRemoteDesktop(id,
+    await rustDeskWinManager.newRemoteDesktop(id,
         loginMethod: loginMethod,
         password: password,
         isSharedPassword: isSharedPassword,
@@ -2642,7 +2642,7 @@ connect(BuildContext context, String id,
         forceRelay: forceRelay,
       );
       } else {
-      await RustDeskMultiWindowManager.call(WindowType.Main, kWindowConnect, {
+      await rustDeskWinManager.call(WindowType.Main, kWindowConnect, {
         'id': id,
         'isFileTransfer': isFileTransfer,
         'isViewCamera': isViewCamera,
@@ -2865,17 +2865,17 @@ bool isRunningInPortableMode() {
 /// Window status callback
 Future<void> onActiveWindowChanged() async {
   print(
-      "[MultiWindowHandler] active window changed: ${RustDeskMultiWindowManager.getActiveWindows()}");
-  if (RustDeskMultiWindowManager.getActiveWindows().isEmpty) {
+      "[MultiWindowHandler] active window changed: ${rustDeskWinManager.getActiveWindows()}");
+  if (rustDeskWinManager.getActiveWindows().isEmpty) {
     // close all sub windows
     try {
       if (isLinux) {
         await Future.wait([
           saveWindowPosition(WindowType.Main),
-          RustDeskMultiWindowManager.closeAllSubWindows()
+          rustDeskWinManager.closeAllSubWindows()
         ]);
       } else {
-        await RustDeskMultiWindowManager.closeAllSubWindows();
+        await rustDeskWinManager.closeAllSubWindows();
       }
     } catch (err) {
       debugPrintStack(label: "$err");
@@ -3391,7 +3391,7 @@ Future<List<Rect>> getScreenListWayland() async {
       screenRectList.add(rect);
     }
     } else {
-    final screenList = await RustDeskMultiWindowManager.call(
+    final screenList = await rustDeskWinManager.call(
         WindowType.Main, kWindowGetScreenList, '');
     try {
       for (var screen in jsonDecode(screenList.result) as List<dynamic>) {
